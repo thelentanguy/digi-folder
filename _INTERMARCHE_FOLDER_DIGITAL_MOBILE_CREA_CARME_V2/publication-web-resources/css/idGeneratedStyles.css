@@ -10808,23 +10808,21 @@ div._idGenObjectStyle-Disabled {
 
 #_idContainer081 {
     position: absolute;
-    top: 123px;
-    left: 35px;
-    width: 300px;
-    height: 300px;
-    transform-origin: center center; /* Ajout crucial */
-    will-change: transform; /* Optimisation pour l'animation */
+    transform-origin: center center;
     animation: zoomAnimation 2s ease-in-out infinite;
+    /* Ajoutez cette propriété pour forcer le navigateur à utiliser le GPU */
+    backface-visibility: hidden;
+    perspective: 1000px;
 }
 
 @keyframes zoomAnimation {
     0% {
-        transform: scale(1);
+        transform: scale3d(1, 1, 1);
     }
     50% {
-        transform: scale(1.2);
+        transform: scale3d(1.2, 1.2, 1);
     }
     100% {
-        transform: scale(1);
+        transform: scale3d(1, 1, 1);
     }
 }

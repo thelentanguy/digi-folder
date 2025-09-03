@@ -10806,25 +10806,25 @@ div._idGenObjectStyle-Disabled {
 
 
 
-@keyframes zoomAnimation {
-  0% {
-    transform: scale(1);
-    margin: 0; /* Compense le déplacement */
-  }
-  50% {
-    transform: scale(1.2);
-    margin: -10%; /* Ajustez cette valeur */
-  }
-  100% {
-    transform: scale(1);
-    margin: 0;
-  }
+#_idContainer081 {
+    position: absolute;
+    top: 123px;
+    left: 35px;
+    width: 300px;
+    height: 300px;
+    transform-origin: center center; /* Ajout crucial */
+    will-change: transform; /* Optimisation pour l'animation */
+    animation: zoomAnimation 2s ease-in-out infinite;
 }
 
-#_idContainer081 {
-  position: absolute;
-  top: [votre position top];
-  left: [votre position left];
-  transform-origin: center center;
-  animation: zoomAnimation 2s ease-in-out infinite;
+@keyframes zoomAnimation {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
 }
